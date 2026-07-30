@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Studio | Autorskie Malowania & Gaming Designs</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons (zoptymalizowane CDN) -->
+    <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        /* ==========================================================================
+           Core Studio - Single File Stylesheet
+           Theme: Gaming / Dark / Metallic Silver & Neon Blue (#00BFFF)
+           ========================================================================== */
+
+        /* Variables */
+        :root {
+            --bg-dark: #0a0c10;
+            --bg-card: rgba(18, 24, 38, 0.55);
+            --bg-card-border: rgba(0, 191, 255, 0.25);
+            --neon-blue: #00BFFF;
+            --neon-blue-glow: rgba(0, 191, 255, 0.6);
+            --text-main: #f0f4f8;
+            --text-muted: #a0aec0;
+            --font-family: 'Poppins', sans-serif;
+            --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Loader Screen */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-dark);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px var(--neon-blue));
+            animation: pulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0, 191, 255, 0.1);
+            border-left-color: var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px var(--neon-blue-glow);
+        }
+
+        #loader p {
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--neon-blue);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Glassmorphism Common Style */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            transition: var(--transition-fast);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: var(--transition-fast);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 12, 16, 0.88);
+            backdrop-filter: blur(12px);
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            height: 42px;
+            width: auto;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+            transition: var(--transition-fast);
+        }
+
+        .logo-wrapper:hover .nav-logo-img {
+            filter: drop-shadow(0 0 12px var(--neon-blue));
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: var(--neon-blue);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.2), rgba(0, 191, 255, 0.8));
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue-glow);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            opacity: 0;
+            transition: var(--transition-fast);
+            transform: scale(0.5);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 30px var(--neon-blue), 0 0 50px var(--neon-blue-glow);
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.5), #00BFFF);
+        }
+
+        .btn-nav {
+            padding: 10px 22px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 60px 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 10;
+        }
+
+        .hero-logo-img {
+            width: 170px;
+            height: auto;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 25px rgba(0, 191, 255, 0.4)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(180deg, #ffffff 30%, var(--neon-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 191, 255, 0.4));
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+
+        .btn-hero {
+            font-size: 1.15rem;
+            padding: 18px 42px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+            color: #fff;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--neon-blue);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            padding: 40px 30px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(0, 191, 255, 0.15), transparent 70%);
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 25px var(--neon-blue-glow);
+        }
+
+        .card-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 16px;
+            background: rgba(0, 191, 255, 0.1);
+            border: 1px solid var(--neon-blue-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            margin-bottom: 25px;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.2);
+            transition: var(--transition-fast);
+        }
+
+        .card:hover .card-icon {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-blue);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 20px 120px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cta-card {
+            width: 100%;
+            max-width: 900px;
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(18, 24, 38, 0.8), rgba(0, 191, 255, 0.1));
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 191, 255, 0.2);
+        }
+
+        .cta-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .btn-cta {
+            font-size: 1.1rem;
+            padding: 16px 40px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(5, 7, 10, 0.95);
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo {
+            height: 35px;
+            opacity: 0.8;
+        }
+
+        .footer-link {
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            word-break: break-all;
+        }
+
+        .footer-link:hover {
+            text-shadow: 0 0 10px var(--neon-blue);
+            text-decoration: underline;
+        }
+
+        /* Scroll Animation Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding-top: 140px;
+            }
+
+            .cta-card {
+                padding: 40px 20px;
+            }
+
+            .btn-hero, .btn-cta {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Tło z Cząsteczkami -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <img src="logo.png" alt="Core Studio Logo" class="loader-logo" onerror="this.style.display='none'">
+        <div class="spinner"></div>
+        <p>Wczytywanie Core Studio...</p>
+    </div>
+
+    <!-- Pasek Nawigacyjny -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo-wrapper">
+                <img src="logo.png" alt="Core Studio Logo" class="nav-logo-img" onerror="this.style.display='none'">
+                <span class="logo-text">CORE <span>STUDIO</span></span>
+            </a>
+            <a href="https://discord.gg/8SGVxuAsVM" target="_blank" class="btn btn-nav">
+                <i class="fa-brands fa-discord"></i> Discord
+            </a>
+        </div>
+    </header>
+
+    <!-- Sekcja Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="logo.png" alt="Core Studio Logo" class="hero-logo-img" onerror="this.style.display='none'">
+            <h1 class="hero-title">
+                CORE STUDIO
+            </h1>
+            <p class="hero-subtitle">
+                Najwyższa jakość projektów. Tworzymy profesjonalne malowania i personalizowane projekty z dbałością o każdy detal.
+            </p>
+            <div class="hero-cta">
+                <a href="https://discord.gg/8SGVxuAsVM" target="_blank" class="btn btn-hero">
+                    <i class="fa-brands fa-discord"></i> Dołącz na Discord
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja Zalet -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title reveal">Dlaczego warto nas wybrać?</h2>
+            <div class="features-grid">
+                
+                <!-- Karta 1 -->
+                <div class="card glass-card reveal">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>Szybka realizacja zamówień</h3>
+                    <p>Realizujemy zamówienia możliwie najszybciej.</p>
+                </div>
+
+                <!-- Karta 2 -->
+                <div class="card glass-card reveal">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <h3>Pomoc techniczna</h3>
+                    <p>Pomagamy jeśli wystąpi jakikolwiek błąd z malowaniem lub produktem.</p>
+                </div>
+
+                <!-- Karta 3 -->
+                <div class="card glass-card reveal">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h3>Dokładność co do piksela</h3>
+                    <p>Każdy projekt wykonywany jest z maksymalną precyzją.</p>
+                </div>
+
+                <!-- Karta 4 -->
+                <div class="card glass-card reveal">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                    <h3>Sprzedaż malowań</h3>
+                    <p>Oferujemy gotowe malowania oraz zamówienia indywidualne.</p>
+                </div>
+
+                <!-- Karta 5 -->
+                <div class="card glass-card reveal">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <h3>Eventy i Giveaway</h3>
+                    <p>Regularnie organizujemy konkursy, promocje oraz zniżki.</p>
+                </div>
+
+                <!-- Karta 6 -->
+                <div class="card glass-card reveal">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3>Najwyższa jakość</h3>
+                    <p>Jeśli cenisz jakość wykonania — jesteś w dobrym miejscu.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja CTA -->
+    <section class="cta-section reveal">
+        <div class="cta-card glass-card">
+            <h2 class="cta-title">
+                Stawiasz na najwyższą jakość? Dołącz do nas!
+            </h2>
+            <a href="https://discord.gg/8SGVxuAsVM" target="_blank" class="btn btn-cta">
+                <i class="fa-brands fa-discord"></i> Dołącz na Discord
+            </a>
+        </div>
+    </section>
+
+    <!-- Stopka -->
+    <footer class="footer">
+        <div class="footer-container">
+            <img src="logo.png" alt="Core Studio" class="footer-logo" onerror="this.style.display='none'">
+            <p>&copy; 2026 Core Studio. Wszelkie prawa zastrzeżone.</p>
+            <p>Discord: <a href="https://discord.gg/8SGVxuAsVM" target="_blank" class="footer-link">https://discord.gg/8SGVxuAsVM</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* 1. Loading Screen Animation */
+            const loader = document.getElementById('loader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 400);
+            });
+
+            /* 2. Sticky Navbar Glass Effect */
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            /* 3. Canvas Animated Particle Background */
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let particlesArray = [];
+            const numberOfParticles = 65;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.6;
+                    this.speedY = (Math.random() - 0.5) * 0.6;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                    if (this.y > canvas.height) this.y = 0;
+                }
+
+                draw() {
+                    ctx.fillStyle = `rgba(0, 191, 255, ${this.opacity})`;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = '#00BFFF';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            function initParticles() {
+                particlesArray = [];
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                }
+
+                for (let a = 0; a < particlesArray.length; a++) {
+                    for (let b = a; b < particlesArray.length; b++) {
+                        let dx = particlesArray[a].x - particlesArray[b].x;
+                        let dy = particlesArray[a].y - particlesArray[b].y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 120) {
+                            let opacity = (1 - distance / 120) * 0.15;
+                            ctx.strokeStyle = `rgba(0, 191, 255, ${opacity})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.beginPath();
+                            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animateParticles);
+            }
+
+            initParticles();
+            animateParticles();
+
+            /* 4. Scroll Reveal Animations */
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('active');
+                        }, 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            /* 5. Subtelny Efekt Parallax dla Sekcji Hero */
+            const heroContent = document.querySelector('.hero-content');
+
+            window.addEventListener('scroll', () => {
+                let scrolled = window.scrollY;
+                if (scrolled < 800) {
+                    heroContent.style.transform = `translateY(${scrolled * 0.25}px)`;
+                    heroContent.style.opacity = 1 - (scrolled / 700);
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
